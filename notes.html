@@ -1,136 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="espresso">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notes — roast levels, fixing a bad cup, small rules</title>
-  <meta name="description" content="A plain-English coffee primer: what roast levels taste like, how to fix sour or bitter coffee, and answers to common beginner questions.">
-  <meta name="theme-color" content="#f4ead9">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Notes — Coffee by Shameem">
-  <meta property="og:description" content="Roast levels, troubleshooting and small rules for better coffee.">
-  <meta property="og:image" content="assets/og-image.png">
+  <title>Notes — Coffee by Shameem</title>
+  <meta name="description" content="Interactive roast flavor radar, 2D coffee extraction compass, and practical daily brewing rules.">
+  <meta name="theme-color" content="#18100a" id="meta-theme-color">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Cormorant+Garamond:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('cbs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Coffee by Shameem, home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="9" ry="12.5" transform="rotate(30 16 16)" fill="currentColor"/><path d="M10.5 6.2c4 3.4 1 6.6 4.6 9.7s.6 6.4 3.4 10" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>
-        <span>Coffee <em>by Shameem</em></span>
+  <header class="float-bar" id="float-bar">
+    <a class="wordmark" href="index.html">shameem.</a>
+
+    <nav class="pill-dock" aria-label="Primary">
+      <a class="dock-btn" href="index.html" title="Cafe Stage">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>
+        <span class="visually-hidden">Home</span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
-      <nav class="nav" id="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="recipes.html">Recipes</a></li>
-          <li><a href="brew-lab.html">Brew Lab</a></li>
-          <li><a href="notes.html" aria-current="page">Notes</a></li>
-          <li><a class="nav-cta" href="recipes.html#random">Surprise me</a></li>
-        </ul>
-      </nav>
+      <a class="dock-btn" href="recipes.html" title="Recipes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
+        <span class="visually-hidden">Recipes</span>
+      </a>
+      <a class="dock-btn" href="brew-lab.html" title="Brew Lab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M9.5 3h5"/></svg>
+        <span class="visually-hidden">Brew Lab</span>
+      </a>
+      <a class="dock-btn is-active" aria-current="page" href="notes.html" title="Notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"/><path d="M8 7h8M8 11h8"/></svg>
+        <span class="visually-hidden">Notes</span>
+      </a>
+      <a class="dock-btn dock-btn--solid" href="recipes.html#random" title="Surprise Recipe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l8 10h4M20 7h-4l-2 2.5M4 17h4l2-2.5"/></svg>
+        <span class="visually-hidden">Surprise me</span>
+      </a>
+    </nav>
+
+    <div class="bar-right">
+      <div class="theme-dots" role="group" aria-label="Cafe theme">
+        <button class="theme-dot" type="button" data-set-theme="espresso" style="background:#261a12" aria-label="Espresso Umber theme" aria-pressed="true"></button>
+        <button class="theme-dot" type="button" data-set-theme="kaapi" style="background:#6d311d" aria-label="Filter Kaapi theme" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-set-theme="matcha" style="background:#465531" aria-label="Matcha Olive theme" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-set-theme="mocha" style="background:#47282f" aria-label="Cacao Plum theme" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-set-theme="cold" style="background:#24323c" aria-label="Cold Slate theme" aria-pressed="false"></button>
+      </div>
+      <a class="corner-chip" href="brew-lab.html#timer" aria-label="Open Brew Timer" title="Brew Timer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/></svg>
+      </a>
     </div>
   </header>
 
   <main id="main">
     <section class="page-head">
       <div class="wrap">
-        <p class="eyebrow">The field notes</p>
-        <h1>Small things that <em>change the cup.</em></h1>
-        <p class="lede">What roast levels taste like, how to rescue a bad brew, and quick answers to the questions beginners ask most.</p>
+        <p class="eyebrow">Field Notes</p>
+        <h1>Dialing in the cup.</h1>
+        <p class="lede">Compare roast behavior on the flavor radar, pinpoint sour or bitter brews on the 2D extraction compass, and keep the five rules that matter.</p>
       </div>
     </section>
 
-    <!-- ROAST SPECTRUM -->
-    <section class="section" style="padding-top:var(--space-6)" aria-labelledby="roast-title">
+    <!-- 01: ROAST SPECTRUM + FLAVOR RADAR -->
+    <section class="section" style="padding-top:var(--space-4)" aria-labelledby="roast-title">
       <div class="wrap">
-        <div data-reveal>
-          <p class="eyebrow">01 / Roast</p>
-          <h2 id="roast-title" style="font-size:var(--step-4);margin-block:var(--space-4) 0">Light to dark</h2>
-        </div>
-        <div class="roast-tabs" id="roast-tabs" role="tablist" aria-label="Roast level" data-reveal style="--i:1"></div>
+        <p class="eyebrow">01 · Roast Radar</p>
+        <h2 id="roast-title" style="font-size:var(--step-3);margin-top:var(--space-3)">Light to dark</h2>
+        <div class="roast-tabs" id="roast-tabs" role="tablist" aria-label="Roast level"></div>
         <div class="roast-panel" id="roast-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- FIX MY CUP -->
-    <section class="section theme-dark grain" id="fix" aria-labelledby="fix-title">
+    <!-- 02: INTERACTIVE 2D EXTRACTION COMPASS -->
+    <section class="section" id="fix" aria-labelledby="fix-title">
       <div class="wrap fix-grid">
-        <div data-reveal>
-          <p class="eyebrow">02 / Troubleshoot</p>
+        <div>
+          <p class="eyebrow">02 · Extraction Compass</p>
           <h2 id="fix-title">Fix my cup.</h2>
-          <p class="lede">How does it taste? Pick the closest match and get the most likely cause plus things to try, one at a time.</p>
-          <div class="chips" id="fix-chips" role="radiogroup" aria-label="How does your coffee taste?" style="margin-top:var(--space-6)"></div>
+          <p class="lede">Click a taste chip or tap anywhere on the extraction compass to diagnose your brew and get one-step adjustments.</p>
+          <div class="chips" id="fix-chips" role="radiogroup" aria-label="How does your coffee taste?" style="margin-top:var(--space-5)"></div>
+
+          <div class="compass-box" id="compass-box" role="application" aria-label="Interactive coffee extraction compass. Click a quadrant to diagnose sour, bitter, weak, or harsh coffee.">
+            <div class="compass-axis-x"></div>
+            <div class="compass-axis-y"></div>
+            <div class="compass-sweet">Balanced</div>
+            <span class="compass-lbl compass-lbl--top">Strong</span>
+            <span class="compass-lbl compass-lbl--bottom">Weak</span>
+            <span class="compass-lbl compass-lbl--left">Sour</span>
+            <span class="compass-lbl compass-lbl--right">Bitter</span>
+            <div class="compass-dot" id="compass-dot"></div>
+          </div>
         </div>
-        <div class="fix-panel" id="fix-panel" aria-live="polite" data-reveal style="--i:1"></div>
+
+        <div class="fix-panel" id="fix-panel" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- SMALL RULES -->
+    <!-- 03: PRACTICAL DEFAULTS -->
     <section class="section" aria-labelledby="faq-title">
       <div class="wrap split">
-        <div class="split-head" data-reveal>
-          <p class="eyebrow">03 / Quick answers</p>
-          <h2 id="faq-title">Small rules.</h2>
-          <p class="lede">Short answers to the things people ask before their first good cup.</p>
+        <div class="split-head">
+          <p class="eyebrow">03 · Rules</p>
+          <h2 id="faq-title">Practical defaults.</h2>
+          <p class="lede">Quick reference for bean resting, water temperature, and 80/20 filter kaapi blends.</p>
         </div>
-        <div class="accordion" data-reveal style="--i:1">
+        <div class="accordion">
           <details>
-            <summary>How should I store my beans?</summary>
-            <p class="answer">Keep them in an airtight container, away from light, heat and moisture. Buy amounts you can finish within a few weeks of the roast date, since flavour fades over time.</p>
+            <summary>How should I store roasted beans?</summary>
+            <p class="answer">Keep them sealed in their one-way valve bag or an opaque airtight canister away from stove heat. Rest espresso roasts 5–7 days off-roast, and finish within 4–5 weeks.</p>
           </details>
           <details>
-            <summary>Arabica or robusta?</summary>
-            <p class="answer">Arabica is generally sweeter and more aromatic, with more acidity. Robusta is usually more bitter and heavier-bodied, and has more caffeine. Neither is better, they are just different.</p>
+            <summary>Water temperature for coffee vs. matcha?</summary>
+            <p class="answer">Use 93–96 °C for filter and light-medium espresso roasts, 88–90 °C for dark roasts or South Indian chicory blends, and 75–80 °C for ceremonial matcha so it stays sweet instead of astringent.</p>
           </details>
           <details>
-            <summary>Does the water really matter?</summary>
-            <p class="answer">Yes. Water makes up most of the cup. If your tap water tastes of chlorine or is very hard, filtered water will usually taste cleaner.</p>
+            <summary>Why weigh instead of using scoops?</summary>
+            <p class="answer">Light roasts are denser than dark roasts, so one scoop can swing from 6 g to 10 g. A cheap 0.1 g scale makes every tweak repeatable.</p>
           </details>
           <details>
-            <summary>How hot should the water be?</summary>
-            <p class="answer">For most hot methods, roughly 93 to 96 °C works well. That is just off the boil, so let the kettle sit for 30 seconds or so.</p>
-          </details>
-          <details>
-            <summary>Why weigh the coffee?</summary>
-            <p class="answer">Scoops vary a lot between roasts and grind sizes. A cheap scale makes every cup repeatable, which is the only way to improve on purpose.</p>
+            <summary>80/20 chicory blend for Filter Kaapi?</summary>
+            <p class="answer">80% medium-dark plantation Arabica + 20% roasted chicory gives the syrupy body and dark caramel finish that stands up to hot frothed milk.</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer theme-dark grain">
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <p class="footer-big">Brew it <em>well.</em></p>
-          <p>A small home-brewing guide. Recipes, ratios and notes, all in one place.</p>
+      <div class="footer-3d-grid">
+        <div>
+          <p class="footer-big">shameem.</p>
+          <p class="footer-copy">Espresso, South Indian filter kaapi, ceremonial matcha, and dark cacao—measured to the gram, built for daily brewing.</p>
+          <div class="footer-links-row">
+            <nav class="footer-col" aria-label="Explore">
+              <h2>Explore</h2>
+              <a href="index.html">Cafe Stage</a>
+              <a href="recipes.html">Recipe Book</a>
+              <a href="brew-lab.html">Brew Lab</a>
+              <a href="notes.html">Field Notes</a>
+            </nav>
+            <nav class="footer-col" aria-label="Instruments">
+              <h2>Instruments</h2>
+              <a href="brew-lab.html#ratio">Ratio Glass</a>
+              <a href="brew-lab.html#timer">Radial Timer</a>
+              <a href="brew-lab.html#grind">Grind Loupe</a>
+              <a href="notes.html#fix">Extraction Compass</a>
+            </nav>
+          </div>
         </div>
-        <nav class="footer-col" aria-label="Explore">
-          <h2>Explore</h2>
-          <a href="recipes.html">Recipes</a>
-          <a href="brew-lab.html">Brew Lab</a>
-          <a href="notes.html">Notes</a>
-        </nav>
-        <nav class="footer-col" aria-label="Quick links">
-          <h2>Quick links</h2>
-          <a href="recipes.html#random">Surprise me</a>
-          <a href="brew-lab.html#timer">Brew timer</a>
-          <a href="notes.html#fix">Fix my cup</a>
-        </nav>
+
+        <div class="footer-3d-stage" data-tilt-stage>
+          <div class="footer-3d-card" data-tilt-card>
+            <img src="assets/cafe/3d-footer.webp" alt="3D studio bench with copper espresso machine, glass V60 pour-over, and South Indian brass davara tumbler" loading="lazy">
+            <div class="footer-3d-sheen" aria-hidden="true"></div>
+            <div class="footer-3d-caption">
+              <span>Brew Bench · 93°C</span>
+              <span>Move pointer to tilt 3D</span>
+            </div>
+          </div>
+        </div>
       </div>
+
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> Coffee by Shameem</span>
-        <span>Drink responsibly. Caffeine adds up.</span>
+        <span>Zero sign-ups. Built for the morning counter.</span>
       </div>
     </div>
   </footer>

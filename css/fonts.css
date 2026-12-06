@@ -1,5 +1,8 @@
-/* Self-hosted fonts (SIL Open Font License; see assets/fonts/LICENSE-*.txt).
-   Latin subset only. Fraunces "full" carries the opsz, SOFT and WONK axes. */
+/* Self-hosted core fonts (SIL OFL; see assets/fonts/LICENSE-*.txt) +
+   editorial pairing fallbacks (Bodoni Moda, Space Grotesk, Cormorant Garamond
+   are optionally enhanced via Google Fonts <link> in HTML, with graceful
+   offline fallback to self-hosted Fraunces & Inter). */
+
 @font-face {
   font-family: 'Fraunces';
   font-style: normal;

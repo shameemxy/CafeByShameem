@@ -1,30 +1,16 @@
 # Coffee by Shameem
 
-A multi-page static site (plain HTML, CSS and vanilla JS — no build step, no dependencies).
+Static specialty cafe menu, ratio lab, and field notes with full-page per-item studio themes, per-recipe typography pairings, interactive counter instruments, and a 3D tilt studio bench footer.
 
 ## Pages
-| File | What it is |
-|---|---|
-| `index.html` | Cinematic home: method index, random recipe picker, live ratio dial, margin notes |
-| `recipes.html` | 9 recipes with category filter, search, scalable servings, checkable ingredients, copy-to-clipboard, deep links (`#v60`, `#random`) |
-| `brew-lab.html` | Ratio calculator, guided brew timer (V60 / French press / espresso, optional chime and screen wake lock), grind guide |
-| `notes.html` | Roast spectrum, "Fix my cup" troubleshooter, quick-answer accordion |
-| `404.html` | Not-found page (uses root-relative paths: serve the site from the domain root) |
+- `index.html` — Full-page Kumo-inspired cafe stage, scroll-interactive extraction showcase (zero-buffer `<canvas>` frame-scrubber ready), Editorial Hover-Index / Photo Gallery switcher, and 3D tilt footer.
+- `recipes.html` — Eleven studio-photographed recipes with custom font personalities (`Bodoni Moda`, `Fraunces`, `Space Grotesk`, `Cormorant Garamond`), live serving scaler, checkable ingredients, and full-page theme sync.
+- `brew-lab.html` — Ratio Glass Calculator, Radial SVG Brew Timer (with Web Audio stage chimes), and procedural Macro Grind Particle Loupe.
+- `notes.html` — Animated SVG Roast Flavor Radar, clickable 2D Extraction Compass, and practical brewing defaults.
 
-## Run it
-Open `index.html` directly, or serve the folder: `python3 -m http.server 8000`.
-
-## Structure
+## Adding a Zero-Buffer Scroll Brew Video
+Export a studio brewing clip to 96 WebP frames into `assets/brew-frames/`:
+```bash
+ffmpeg -i brew.mp4 -vf "fps=24,scale=1280:-1" -q:v 82 assets/brew-frames/frame_%03d.webp
 ```
-css/   fonts.css · tokens.css · base.css · components.css · pages.css
-js/    data.js (recipes + icons) · main.js (shared) · home.js · recipes.js · brew-lab.js · notes.js
-assets/ favicon.svg · og-image.svg/.png · fonts/ (self-hosted, OFL)
-design-system/MASTER.md   design decisions
-```
-Edit recipes in `js/data.js`; colours and spacing in `css/tokens.css`.
-
-## Before you publish
-- `sitemap.xml` and canonical URLs are not included because they need your real domain. Add them, and the `Sitemap:` line in `robots.txt`.
-- Recipe amounts are standard home-brewing guidance, not lab-tested for your equipment. Adjust to taste.
-- Roast "trait" bars on the Notes page are general tendencies, not measurements.
-- The original photo assets were not part of the files I received, so the site uses custom SVG art instead of photos. Add real photos of your own drinks if you have them.
+`js/home.js` automatically detects `frame_001.webp` and preloads all frames into memory for lag-free 60fps scroll scrubbing.

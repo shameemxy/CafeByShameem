@@ -1,59 +1,46 @@
 /* ==========================================================================
-   Coffee by Shameem — design tokens
-   Palette seeded from the ui-ux-pro-max coffee/amber match (#92400E, #B45309),
-   extended with a dark espresso ramp for the cinematic sections.
+   Coffee by Shameem — Full-Page Item Themes & Multi-Font Typography Tokens
    ========================================================================== */
 
 :root {
-  /* Raw ramps ----------------------------------------------------------- */
-  --espresso-950: #150d09;
-  --espresso-900: #1f130e;
-  --espresso-800: #2e1c14;
-  --espresso-700: #412a1e;
-  --espresso-600: #5a3b2a;
+  /* Default full-page theme: Espresso Umber (Iced Latte & Classics) */
+  --bg:           #18100a;
+  --bg-bottom:    #281c14;
+  --bg-alt:       #130c07;
+  --surface:      #241912;
+  --card-bg:      #f5efe4;
+  --card-ink:     #1c130d;
+  --text:         #f6f0e6;
+  --text-muted:   rgba(246, 240, 230, 0.72);
+  --line:         rgba(246, 240, 230, 0.16);
+  --line-strong:  rgba(246, 240, 230, 0.34);
+  --accent:       #e3b27c;
+  --accent-ink:   #1a110b;
+  --accent-hover: #f0cba1;
+  --pill-bg:      rgba(255, 255, 255, 0.12);
+  --pill-active:  #110b07;
+  --focus:        #f5efe4;
 
-  --crema-50:  #fbf6ec;
-  --crema-100: #f4ead9;
-  --crema-200: #e8d7bb;
-  --crema-300: #d6bf99;
+  /* Four intentional editorial font personalities */
+  --font-display:   'Fraunces', Georgia, serif;
+  --font-italian:   'Bodoni Moda', 'Fraunces', Georgia, serif;
+  --font-craft:     'Fraunces', Georgia, serif;
+  --font-modern:    'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-botanical: 'Cormorant Garamond', 'Fraunces', Georgia, serif;
+  --font-body:      'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:      'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --caramel-700: #7a3409;
-  --caramel-600: #92400e;
-  --caramel-500: #b45309;
-  --ember-400:   #e0a15c;
-  --ember-300:   #ecbb85;
-
-  --success: #3f7d4e;
-  --danger:  #b3261e;
-
-  /* Semantic (light / paper) ------------------------------------------- */
-  --bg:          var(--crema-100);
-  --bg-alt:      var(--crema-200);
-  --surface:     var(--crema-50);
-  --text:        var(--espresso-800);
-  --text-muted:  #6b5446;           /* 5.8:1 on --bg */
-  --line:        rgba(46, 28, 20, 0.16);
-  --line-strong: rgba(46, 28, 20, 0.38);
-  --accent:      var(--caramel-600); /* 6.4:1 on --bg */
-  --accent-ink:  #ffffff;
-  --accent-hover: var(--caramel-700);
-  --focus:       var(--caramel-500);
-
-  /* Type ---------------------------------------------------------------- */
-  --font-display: 'Fraunces', 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-
+  /* Fluid type scale */
   --step--2: clamp(0.72rem, 0.70rem + 0.10vw, 0.78rem);
-  --step--1: clamp(0.80rem, 0.78rem + 0.12vw, 0.88rem);
-  --step-0:  clamp(1.00rem, 0.96rem + 0.20vw, 1.10rem);
-  --step-1:  clamp(1.20rem, 1.12rem + 0.40vw, 1.45rem);
-  --step-2:  clamp(1.50rem, 1.30rem + 1.00vw, 2.10rem);
-  --step-3:  clamp(1.90rem, 1.50rem + 2.00vw, 3.10rem);
-  --step-4:  clamp(2.40rem, 1.70rem + 3.50vw, 4.60rem);
-  --step-5:  clamp(3.00rem, 1.60rem + 7.00vw, 7.40rem);
+  --step--1: clamp(0.84rem, 0.80rem + 0.12vw, 0.92rem);
+  --step-0:  clamp(1.00rem, 0.96rem + 0.18vw, 1.08rem);
+  --step-1:  clamp(1.18rem, 1.10rem + 0.35vw, 1.38rem);
+  --step-2:  clamp(1.50rem, 1.32rem + 0.90vw, 2.05rem);
+  --step-3:  clamp(2.00rem, 1.60rem + 1.80vw, 2.95rem);
+  --step-4:  clamp(2.50rem, 1.85rem + 3.10vw, 4.25rem);
+  --step-5:  clamp(3.00rem, 1.90rem + 4.90vw, 5.75rem);
 
-  /* Space (4px base) ---------------------------------------------------- */
+  /* Space & layout */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -62,50 +49,87 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --space-9: 7rem;
+  --space-9: 6.5rem;
 
-  --section-y: clamp(4.5rem, 9vw, 8.5rem);
-  --gutter:    clamp(1.25rem, 5vw, 3.5rem);
-  --wrap:      1240px;
-  --header-h:  72px;
+  --section-y: clamp(4rem, 7.5vw, 6.75rem);
+  --gutter:    clamp(1.25rem, 4.2vw, 3.25rem);
+  --wrap:      1260px;
+  --header-h:  76px;
 
-  /* Shape & depth ------------------------------------------------------- */
-  --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 28px;
+  /* Shape & depth */
+  --radius-sm:   10px;
+  --radius-md:   18px;
+  --radius-lg:   28px;
+  --radius-card: 28px;
   --radius-pill: 999px;
-  --shadow-1: 0 1px 2px rgba(31, 19, 14, 0.08), 0 4px 14px rgba(31, 19, 14, 0.06);
-  --shadow-2: 0 10px 40px rgba(21, 13, 9, 0.28);
+  --shadow-1: 0 12px 32px rgba(0, 0, 0, 0.26);
+  --shadow-2: 0 24px 60px rgba(0, 0, 0, 0.45);
 
-  /* Motion -------------------------------------------------------------- */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 160ms;
-  --dur-med: 280ms;
-  --dur-slow: 720ms;
+  --dur-fast:    180ms;
+  --dur-med:     340ms;
+  --dur-slow:    680ms;
+  --dur-theme:   700ms;
 }
 
-/* Dark / espresso scope ------------------------------------------------- */
-.theme-dark {
-  --bg:          var(--espresso-900);
-  --bg-alt:      var(--espresso-800);
-  --surface:     var(--espresso-800);
-  --text:        var(--crema-100);
-  --text-muted:  #c4ad92;            /* 8.9:1 on espresso-900 */
-  --line:        rgba(244, 234, 217, 0.16);
-  --line-strong: rgba(244, 234, 217, 0.4);
-  --accent:      var(--ember-400);
-  --accent-ink:  var(--espresso-950);
-  --accent-hover: var(--ember-300);
-  --focus:       var(--ember-300);
-  background: var(--bg);
-  color: var(--text);
+/* Roasted Terracotta — Filter Kaapi */
+:root[data-theme="kaapi"] {
+  --bg:           #562615;
+  --bg-bottom:    #6e331f;
+  --bg-alt:       #441c0f;
+  --surface:      #4d2213;
+  --accent:       #ecc47a;
+  --accent-ink:   #2c1209;
+  --accent-hover: #f7d99c;
+  --pill-active:  #2c1209;
 }
 
-.theme-latte {
-  --bg:      var(--crema-200);
-  --bg-alt:  var(--crema-300);
-  --line:    rgba(46, 28, 20, 0.2);
-  background: var(--bg);
-  color: var(--text);
+/* Matte Olive — Ceremonial Matcha */
+:root[data-theme="matcha"] {
+  --bg:           #3a4629;
+  --bg-bottom:    #475532;
+  --bg-alt:       #2d371f;
+  --surface:      #333e24;
+  --accent:       #d9e8bc;
+  --accent-ink:   #1b2312;
+  --accent-hover: #ebf5d8;
+  --pill-active:  #1c2413;
+}
+
+/* Deep Cacao Plum — Cacao Mocha & Affogato */
+:root[data-theme="mocha"] {
+  --bg:           #341e21;
+  --bg-bottom:    #46282e;
+  --bg-alt:       #271518;
+  --surface:      #2f1a1d;
+  --accent:       #e7bfb1;
+  --accent-ink:   #221114;
+  --accent-hover: #f3d5ca;
+  --pill-active:  #1d0f11;
+}
+
+/* Sage Charcoal — V60 & French Press */
+:root[data-theme="filter"] {
+  --bg:           #2c3028;
+  --bg-bottom:    #393f34;
+  --bg-alt:       #21251e;
+  --surface:      #272b24;
+  --accent:       #e3c691;
+  --accent-ink:   #191c17;
+  --accent-hover: #f2dab0;
+  --pill-active:  #171a15;
+}
+
+/* Deep Slate — Cold Brew */
+:root[data-theme="cold"] {
+  --bg:           #1b242a;
+  --bg-bottom:    #25323b;
+  --bg-alt:       #141b20;
+  --surface:      #192127;
+  --accent:       #e0b889;
+  --accent-ink:   #10171b;
+  --accent-hover: #efd0aa;
+  --pill-active:  #0f1519;
 }
